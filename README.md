@@ -7,17 +7,21 @@ Personal drum score transcriptions written in [LilyPond](https://lilypond.org/).
 
 ```text
 .
+├── assets/                     # Fonts and fontconfig settings
+│   ├── fonts/                  # Local fonts directory (ignored by git)
+│   ├── fonts.conf              # Local fontconfig configuration
+│   └── ekmd-finale-maestro.scm # Esmuflily cache file for Finale Maestro
 ├── src/
-│   ├── _include/           # Shared LilyPond helpers and styles
-│   │   ├── presets.ily     # Page layout, fonts, global settings
-│   │   ├── drum_legend.ily # Variables for generating drum legends
-│   │   └── generate.ily    # DrumStaff generation logic (\up / \down)
-│   └── iron_maiden/        # Artist directories
-|       └── powerslave      # Album directories
+│   ├── _include/               # Shared LilyPond helpers and styles
+│   │   ├── presets.ily         # Page layout, fonts, global settings
+│   │   ├── drum_legend.ily     # Variables for generating drum legends
+│   │   └── generate.ily        # DrumStaff generation logic (\up / \down)
+│   └── iron_maiden/            # Artist directories
+│       └── powerslave          # Album directories
 │           └── powerslave.ly   # Source file for the song
-├── build/                  # Intermediate build artifacts (ignored by git)
-├── dist/                   # Final released PDFs (ignored by git)
-├── Makefile                # Build pipeline
+├── build/                      # Intermediate build artifacts (ignored by git)
+├── dist/                       # Final released PDFs (ignored by git)
+├── Makefile                    # Build pipeline
 └── .gitignore
 ```
 
@@ -26,10 +30,32 @@ Personal drum score transcriptions written in [LilyPond](https://lilypond.org/).
 To compile the scores, you need:
 - **LilyPond** (v2.26 or later recommended)
 - **GNU Make**
+- **If you use the default font settings**
+  - `assets/fonts.conf`
+  - `assets/ekmd-finale maestro.scm`
+  - Finale Maestro
+  - Noto Sans CJK SC
+  - Noto Serif CJK SC
+  - Plainsound
+  - Lora
+  - Courier Prime
 
 Install LilyPond on Linux (example for Arch Linux):
-```fish
+```bash
 sudo pacman -S lilypond
+```
+
+Install `fonts.conf` on Linux (example for user directory):
+```bash
+cp assets/fonts.conf ~/.config/fontconfig/conf.d/99-lilypond.conf
+```
+
+Install Esmuflily:
+See on [Esmuflily Official Manual](http://www.ekmelic-music.org/tools/esmuflily/esmuflily.pdf)
+
+Install `assets/ekmd-finale maestro.scm` on Linux (example for system directory and LilyPond 2.26.0):
+```bash
+cp assets/ekmd-finale\ maestro.scm /usr/share/lilypond/2.26.0/ly/
 ```
 
 ## How to Build
