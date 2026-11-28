@@ -36,4 +36,4 @@ help:
 	@echo "make -jN        parallel build (N = CPU cores, e.g. make -j\$$(nproc))"
 	@echo "make dist       build and copy PDFs to dist/"
 	@echo "make clean      remove build/ and dist/"
-	@echo "make build/<album>/<song>.pdf  build a single score"
+	@echo "make build/<artist>/<album>/<song>.pdf  build a single score"
