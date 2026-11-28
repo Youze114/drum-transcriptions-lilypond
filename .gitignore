@@ -1,0 +1,12 @@
+dist/
+build/
+*.pdf
+*.midi
+*.mid
+*.log
+*.aux
+*.texi
+*.html
+*.tex
+*.ps
+*.svg
