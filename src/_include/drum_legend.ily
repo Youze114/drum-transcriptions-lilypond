@@ -46,6 +46,7 @@ drumLegend = \new DrumStaff \with {
   \remove "Bar_engraver"
   \magnifyStaff #3/4
   \override TextScript.font-size = #-3
+  instrumentName = "Drum Legend"
 } {
   \drumLegendMusic
 }
