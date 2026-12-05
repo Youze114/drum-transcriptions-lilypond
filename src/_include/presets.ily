@@ -1,6 +1,12 @@
 \version "2.26.0"
 
-ekmFont = "Sebastian"
+% The score must set drumStyle before including this file, e.g.
+%   #(define drumStyle "mike_portnoy")
+% Fall back to the default style so this file can also be parsed on its own.
+#(define drumStyle
+   (if (module-defined? (current-module) 'drumStyle)
+       drumStyle
+       "mike_portnoy"))
 
 \include "esmufl.ily"
 \include #(string-append drumStyle ".ily")
