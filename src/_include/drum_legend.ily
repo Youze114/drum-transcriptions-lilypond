@@ -18,8 +18,12 @@ drumLegendMusic = \drummode {
   fth^"FT1"
   ftl^"FT2"
 
-  <oh omh oml ol>^"Octobans"
+  <thc tmhc tmlc tlc fthc ftlc>^"Rim Click (Toms)"
+
   \break
+
+  <oh omh oml ol>^"Octobans"
+
   hh^"HH"
   hhc^"Close"
   hho^"Open"
@@ -35,7 +39,7 @@ drumLegendMusic = \drummode {
 
   <sph spm spl>^"Splashes"
 
-  <bch bcm bcl>^"Bell Chime"
+  <bch bcm bcl>^"Bell Chimes"
 
   <sth stm stl>^"Stacks"
 
