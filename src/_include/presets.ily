@@ -16,7 +16,6 @@
   (interpret-markup layout props
     #{ \markup \override #'((box-padding . 1.0) (thickness . 2.0)) \box { #text } #}))
 
-#(set! drumPitchNames my-drum-pitch-names)
 
 gr = #acciaccatura
 pr = #parenthesize
@@ -99,5 +98,3 @@ pr = #parenthesize
     \numericTimeSignature
   }
 }
-
-\include #(string-append drumStyle "_legend.ily")

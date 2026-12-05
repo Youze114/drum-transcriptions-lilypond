@@ -114,6 +114,8 @@
    )
 )
 
+#(set! drumPitchNames my-drum-pitch-names)
+
 drumLegendMusic = \drummode {
   \omit Staff.TimeSignature
   \time 4/4
