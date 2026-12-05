@@ -188,8 +188,6 @@ pr = #parenthesize
   \context {
     \DrumStaff
     \ekmSmuflOn #'all
-    \override Stem.thickness = #0.9
-    \override SraffSymbol.thickness = #0.8
     \override StaffSymbol.ledger-line-thickness = #'(1.0 . 0)
     \override Stem.length-fraction = #(magstep 1.2)
     \override Beam.beam-thickness = #0.5

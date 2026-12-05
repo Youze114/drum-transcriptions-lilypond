@@ -2,7 +2,7 @@
   {
     "label": "Lilypond: Compile current file (debug)",
     "command": "lilypond",
-    "args": ["-I src/_include", "-o", "./build/current", "$ZED_FILE"],
+    "args": ["-I $ZED_WORKTREE_ROOT/src/_include", "-o", "./build/current", "$ZED_FILE"],
     "cwd": "$ZED_WORKTREE_ROOT",
     "save": "all",
     "reveal": "no_focus",
