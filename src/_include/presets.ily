@@ -8,7 +8,6 @@
        drumStyle
        "mike_portnoy"))
 
-\include "esmufl.ily"
 \include #(string-append drumStyle ".ily")
 
 #(define-markup-command (mybox layout props text) (markup?)
@@ -25,6 +24,7 @@ pr = #parenthesize
   max-systems-per-page = #9
   % system-system-spacing.minimum-distance = #20
 
+  property-defaults.fonts.music = "sebastiano"
   property-defaults.fonts.serif = "ly serif"
   property-defaults.fonts.sans = "ly sans serif"
   property-defaults.fonts.typewriter = "ly monospace"
@@ -79,7 +79,6 @@ pr = #parenthesize
 \layout {
   \context {
     \DrumStaff
-    \ekmSmuflOn #'all
     \override StaffSymbol.ledger-line-thickness = #'(1.0 . 0)
     \override Stem.length-fraction = #(magstep 1.2)
     \override Beam.beam-thickness = #0.5
