@@ -45,17 +45,17 @@ ekmFont = "Sebastian"
     (hihatSplash          cross    open -5)
 
     (rideCymbal           cross    #f 4)
-    (rideBell             diamond  #f 4)
+    (rideBell             harmonic-black  #f 4)
 
     (crashCymbal          cross    #f 6)
-    (highSplashCymbal     harmonic #f 8)
-    (midSplashCymbal      harmonic #f 7)
-    (lowSplashCymbal      harmonic #f 6)
+    (highSplashCymbal     harmonic-white #f 8)
+    (midSplashCymbal      harmonic-white #f 7)
+    (lowSplashCymbal      harmonic-white #f 6)
     (chinaCymbal          cross    #f 8)
 
-    (highBellChime        diamond  #f 7)
-    (midBellChime         diamond  #f 6)
-    (lowBellChime         diamond  #f 5)
+    (highBellChime        harmonic-black  #f 7)
+    (midBellChime         harmonic-black  #f 6)
+    (lowBellChime         harmonic-black  #f 5)
 
     (highStax             withx    #f 7)
     (midStax              withx    #f 6)
