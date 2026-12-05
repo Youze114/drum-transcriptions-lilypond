@@ -21,8 +21,7 @@ pr = #parenthesize
 
 \paper {
   min-systems-per-page = #1
-  max-systems-per-page = #9
-  % system-system-spacing.minimum-distance = #20
+  max-systems-per-page = #8
 
   property-defaults.fonts.music = "sebastiano"
   property-defaults.fonts.serif = "ly serif"
