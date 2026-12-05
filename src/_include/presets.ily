@@ -79,8 +79,6 @@ pr = #parenthesize
   \context {
     \DrumStaff
     \override StaffSymbol.ledger-line-thickness = #'(1.0 . 0)
-    \override Stem.length-fraction = #(magstep 1.2)
-    \override Beam.beam-thickness = #0.5
     drumStyleTable = #(alist->hash-table my-drum-style-table)
   }
   \context {
@@ -93,6 +91,10 @@ pr = #parenthesize
     \override TextScript.font-size = #-2
     \override BarNumber.font-shape = #'italic
     \override BarNumber.font-series = #'light
+    \override Stem.length-fraction = #(magstep 1.2)
+    % \override Beam.beam-thickness = #0.5
+    \override BarLine.hair-thickness = #1.1
+    \override Stem.thickness = #1.1
     \numericTimeSignature
   }
 }
