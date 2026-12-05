@@ -2,25 +2,16 @@
   {
     "label": "Lilypond: Compile current file (debug)",
     "command": "lilypond",
-    "args": ["-o", "./build", "$ZED_FILE"],
+    "args": ["-I src/_include", "-o", "./build/current", "$ZED_FILE"],
     "cwd": "$ZED_WORKTREE_ROOT",
     "save": "all",
     "reveal": "no_focus",
     // "hide": "on_success"
   },
   {
-    "label": "Lilypond: Compile current file (release)",
-    "command": "lilypond",
-    "args": ["-dno-point-and-click", "-o", "./dist", "$ZED_FILE"],
-    "cwd": "$ZED_WORKTREE_ROOT",
-    "save": "all",
-    "reveal": "no_focus",
-    "hide": "on_success"
-  },
-  {
     "label": "Open current PDF (debug)",
     "command": "xdg-open",
-    "args": ["./build/$ZED_STEM.pdf"],
+    "args": ["./build/current.pdf"],
     "cwd": "$ZED_WORKTREE_ROOT",
     "reveal": "no_focus",
     "hide": "on_success"
