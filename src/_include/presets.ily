@@ -3,7 +3,7 @@
 ekmFont = "Sebastian"
 
 \include "esmufl.ily"
-\include #(string-append drumStyle "_style.ily")
+\include #(string-append drumStyle ".ily")
 
 #(define-markup-command (mybox layout props text) (markup?)
   "Draw a box with custom padding and custom thickness around text."
