@@ -3,7 +3,7 @@ BUILD_DIR := build
 DIST_DIR  := dist
 
 LILYPOND  := lilypond
-LPFLAGS   := -dno-point-and-click -I $(SRC_DIR)/_include
+LPFLAGS   := -dno-point-and-click -I $(abspath $(SRC_DIR)/_include)
 NPROC     := $(shell nproc 2>/dev/null || echo 1)
 
 SOURCES := $(shell find $(SRC_DIR) -name '*.ly' | sort)
