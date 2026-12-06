@@ -10,8 +10,7 @@
 #   ├── courier_prime/
 #   ├── lora/
 #   ├── noto_cjk/
-#   ├── plainsound/
-#   └── install_fonts.sh
+#   └── plainsound/
 #
 # Bravura (the SMuFL reference font) is included; Sebastian and Finale
 # Maestro are not handled here, see README.md for the esmufl/LilyPond setup.
