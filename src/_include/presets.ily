@@ -22,6 +22,13 @@ ekmFont = "Bravura"
 gr = #acciaccatura
 pr = #parenthesize
 
+% In polyphonic passages, point slurs away from the other voice: voice one's
+% slurs hang below its notes, voice two's arch above them.
+voiceOneBase = \voiceOne
+voiceTwoBase = \voiceTwo
+voiceOne = { \voiceOneBase \slurDown }
+voiceTwo = { \voiceTwoBase \slurUp }
+
 \paper {
   min-systems-per-page = #1
   max-systems-per-page = #8
