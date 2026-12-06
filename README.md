@@ -37,7 +37,7 @@ To compile the scores, you need:
   - Noto Sans CJK SC
   - Noto Serif CJK SC
   - League Spartan
-  - Lora
+  - Crimson Pro
   - Courier Prime
 
 Install LilyPond on Linux (example for Arch Linux):

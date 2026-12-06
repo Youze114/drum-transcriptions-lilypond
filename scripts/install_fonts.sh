@@ -8,8 +8,8 @@
 #   assets/fonts/
 #   ├── bravura/
 #   ├── courier_prime/
+#   ├── crimson_pro/
 #   ├── league_spartan/
-#   ├── lora/
 #   └── noto_cjk/
 #
 # Bravura (the SMuFL reference font) is included; Sebastian and Finale
@@ -66,8 +66,8 @@ fi
 
 BRAVURA_DIR="$FONTS_DIR/bravura"
 COURIER_DIR="$FONTS_DIR/courier_prime"
+CRIMSON_DIR="$FONTS_DIR/crimson_pro"
 LEAGUE_SPARTAN_DIR="$FONTS_DIR/league_spartan"
-LORA_DIR="$FONTS_DIR/lora"
 NOTO_DIR="$FONTS_DIR/noto_cjk"
 
 downloaded=0
@@ -131,7 +131,7 @@ fetch() {
 
 echo "Downloading fonts into $FONTS_DIR"
 
-mkdir -p "$BRAVURA_DIR" "$COURIER_DIR" "$LEAGUE_SPARTAN_DIR" "$LORA_DIR" "$NOTO_DIR"
+mkdir -p "$BRAVURA_DIR" "$COURIER_DIR" "$CRIMSON_DIR" "$LEAGUE_SPARTAN_DIR" "$NOTO_DIR"
 
 # Bravura and BravuraText, the SMuFL fonts (Steinberg, OFL-1.1)
 fetch \
@@ -148,13 +148,14 @@ for style in Regular Bold Italic BoldItalic; do
     "$COURIER_DIR/CourierPrime-$style.ttf"
 done
 
-# Lora, variable fonts: roman and italic (Google Fonts)
-fetch \
-  "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/Lora%5Bwght%5D.ttf" \
-  "$LORA_DIR/Lora[wght].ttf"
-fetch \
-  "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/Lora-Italic%5Bwght%5D.ttf" \
-  "$LORA_DIR/Lora-Italic[wght].ttf"
+# Crimson Pro, static weights (Google Fonts upstream). Static builds are used
+# because LilyPond cannot select named instances of a variable font.
+for weight in Light LightItalic Regular Italic \
+              SemiBold SemiBoldItalic Bold BoldItalic; do
+  fetch \
+    "https://raw.githubusercontent.com/googlefonts/CrimsonPro/master/fonts/ttf/CrimsonPro-$weight.ttf" \
+    "$CRIMSON_DIR/CrimsonPro-$weight.ttf"
+done
 
 # Noto Sans/Serif CJK, variable OTC (notofonts/noto-cjk)
 fetch \
