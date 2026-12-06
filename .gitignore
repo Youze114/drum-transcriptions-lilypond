@@ -10,3 +10,6 @@ build/
 *.tex
 *.ps
 *.svg
+*.ttf
+*.otf
+*.ttc
