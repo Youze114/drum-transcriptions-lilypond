@@ -8,7 +8,10 @@
        drumStyle
        "mike_portnoy"))
 
-\include #(string-append drumStyle ".ily")
+ekmFont = "Bravura"
+\include "esmufl.ily"
+
+\include #(string-append "drum_styles/" drumStyle ".ily")
 
 #(define-markup-command (mybox layout props text) (markup?)
   "Draw a box with custom padding and custom thickness around text."

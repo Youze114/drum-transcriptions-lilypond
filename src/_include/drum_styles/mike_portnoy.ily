@@ -1,5 +1,10 @@
 \version "2.26.0"
 
+edge = \markup { \ekm-char ##xE729 }
+bell = \markup { \ekm-char ##xE72A }
+bow = \markup { \ekm-char ##xE7FE }
+rimClick = \markup { \ekm-char ##xE801 }
+
 #(define my-drum-style-table
   '(
     (bassDrumRight        default  #f -3)
@@ -127,16 +132,8 @@ drumLegendMusic = \drummode {
   ss^"Side Stick"
   rs^"Rim Shot"
 
-  th^"TT1"
-  tmh^"TT2"
-  tml^"TT3"
-  tl^"TT4"
-  fth^"FT1"
-  ftl^"FT2"
-
-  <thc tmhc tmlc tlc fthc ftlc>^"Rim Click (Toms)"
-
-  \break
+  <th tmh tml tl>^"TT"
+  <fth ftl>^"FT"
 
   <oh omh oml ol>^"Octobans"
 
@@ -146,6 +143,8 @@ drumLegendMusic = \drummode {
   hhho^"Half Open"
   hhp^"Pedal"
   hhs^"Splash"
+
+  \break
 
   rd^"Ride"
   rb^"Ride Bell"
@@ -160,6 +159,18 @@ drumLegendMusic = \drummode {
   <sth stm stl>^"Stacks"
 
   cb^"Cowbell"
+
+  cr^\markup {
+      \column {
+          \line { \ekm-char ##xE72A "Bell" }
+          \line { \ekm-char ##xE729 "Edge" }
+          \line { \ekm-char ##xE7FE "Bow" }
+      }
+  }
+  cr-+^"Choke"
+  tml^\markup {
+      \ekm-char ##xE801 "Rim Click"
+  }
 }
 
 drumLegend = \new DrumStaff \with {
