@@ -36,7 +36,7 @@ To compile the scores, you need:
   - Finale Maestro
   - Noto Sans CJK SC
   - Noto Serif CJK SC
-  - Plainsound
+  - League Spartan
   - Lora
   - Courier Prime
 

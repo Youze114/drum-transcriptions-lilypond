@@ -8,9 +8,9 @@
 #   assets/fonts/
 #   ├── bravura/
 #   ├── courier_prime/
+#   ├── league_spartan/
 #   ├── lora/
-#   ├── noto_cjk/
-#   └── plainsound/
+#   └── noto_cjk/
 #
 # Bravura (the SMuFL reference font) is included; Sebastian and Finale
 # Maestro are not handled here, see README.md for the esmufl/LilyPond setup.
@@ -66,9 +66,9 @@ fi
 
 BRAVURA_DIR="$FONTS_DIR/bravura"
 COURIER_DIR="$FONTS_DIR/courier_prime"
+LEAGUE_SPARTAN_DIR="$FONTS_DIR/league_spartan"
 LORA_DIR="$FONTS_DIR/lora"
 NOTO_DIR="$FONTS_DIR/noto_cjk"
-PLAINSOUND_DIR="$FONTS_DIR/plainsound"
 
 downloaded=0
 skipped=0
@@ -131,7 +131,7 @@ fetch() {
 
 echo "Downloading fonts into $FONTS_DIR"
 
-mkdir -p "$BRAVURA_DIR" "$COURIER_DIR" "$LORA_DIR" "$NOTO_DIR" "$PLAINSOUND_DIR"
+mkdir -p "$BRAVURA_DIR" "$COURIER_DIR" "$LEAGUE_SPARTAN_DIR" "$LORA_DIR" "$NOTO_DIR"
 
 # Bravura and BravuraText, the SMuFL fonts (Steinberg, OFL-1.1)
 fetch \
@@ -164,15 +164,12 @@ fetch \
   "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/Variable/OTC/NotoSerifCJK-VF.otf.ttc" \
   "$NOTO_DIR/NotoSerifCJK-VF.otf.ttc"
 
-# Plainsound, 36 styles: 3 widths x 6 weights plus italics (plainsoundtype)
-for width in '' Condensed SemiCondensed; do
-  for style in Regular Italic Bold BoldItalic Light LightItalic \
-               Medium MediumItalic SemiBold SemiBoldItalic \
-               ExtraLight ExtraLightItalic; do
-    fetch \
-      "https://raw.githubusercontent.com/PLAINSOUND/plainsoundtype/main/Dekstop/Plainsound-$width$style.otf" \
-      "$PLAINSOUND_DIR/Plainsound-$width$style.otf"
-  done
+# League Spartan, static weights. LilyPond cannot select named instances of a
+# variable font, so use the upstream static builds instead.
+for weight in Light Regular Medium SemiBold Bold; do
+  fetch \
+    "https://raw.githubusercontent.com/googlefonts/league-spartan/master/fonts/ttf/LeagueSpartan-$weight.ttf" \
+    "$LEAGUE_SPARTAN_DIR/LeagueSpartan-$weight.ttf"
 done
 
 if (( ! DRY_RUN )) && command -v fc-scan >/dev/null 2>&1; then
