@@ -6,6 +6,9 @@ LILYPOND  := lilypond
 LPFLAGS   := -dno-point-and-click -I $(abspath $(SRC_DIR)/_include)
 NPROC     := $(shell nproc 2>/dev/null || echo 1)
 
+# Use the repository's fontconfig setup: assets/fonts plus the system fonts.
+export FONTCONFIG_FILE := $(abspath assets/fontconfig/fonts.conf)
+
 SOURCES := $(shell find $(SRC_DIR) -name '*.ly' | sort)
 HEADERS := $(shell find $(SRC_DIR) -name '*.ily' | sort)
 

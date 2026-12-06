@@ -2,27 +2,30 @@
 #
 # install_fonts.sh
 #
-# Download the text fonts used by this project into assets/fonts.
+# Download the fonts used by this project into assets/fonts.
 # The layout mirrors the existing directories:
 #
 #   assets/fonts/
+#   ├── bravura/
 #   ├── courier_prime/
 #   ├── lora/
 #   ├── noto_cjk/
 #   ├── plainsound/
 #   └── install_fonts.sh
 #
-# Music fonts (Bravura, Sebastian) and Finale Maestro are not handled here;
-# see README.md for the esmufl/LilyPond setup.
+# Bravura (the SMuFL reference font) is included; Sebastian and Finale
+# Maestro are not handled here, see README.md for the esmufl/LilyPond setup.
 #
 # Usage:
-#   ./assets/fonts/install_fonts.sh            # fetch missing fonts
-#   ./assets/fonts/install_fonts.sh --force    # re-fetch everything
-#   ./assets/fonts/install_fonts.sh --dry-run  # only show what would be fetched
+#   ./scripts/install_fonts.sh            # fetch missing fonts
+#   ./scripts/install_fonts.sh --force    # re-fetch everything
+#   ./scripts/install_fonts.sh --dry-run  # only show what would be fetched
 #
 set -euo pipefail
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
+FONTS_DIR="$REPO_ROOT/assets/fonts"
 
 FORCE=0
 DRY_RUN=0
@@ -62,12 +65,11 @@ else
   exit 1
 fi
 
-COURIER_DIR="$SCRIPT_DIR/courier_prime"
-LORA_DIR="$SCRIPT_DIR/lora"
-NOTO_DIR="$SCRIPT_DIR/noto_cjk"
-PLAINSOUND_DIR="$SCRIPT_DIR/plainsound"
-
-mkdir -p "$COURIER_DIR" "$LORA_DIR" "$NOTO_DIR" "$PLAINSOUND_DIR"
+BRAVURA_DIR="$FONTS_DIR/bravura"
+COURIER_DIR="$FONTS_DIR/courier_prime"
+LORA_DIR="$FONTS_DIR/lora"
+NOTO_DIR="$FONTS_DIR/noto_cjk"
+PLAINSOUND_DIR="$FONTS_DIR/plainsound"
 
 downloaded=0
 skipped=0
@@ -103,7 +105,7 @@ download() {
 fetch() {
   local url=$1
   local dest=$2
-  local rel=${dest#"$SCRIPT_DIR"/}
+  local rel=${dest#"$FONTS_DIR"/}
   local tmp="${dest}.part"
 
   if [[ -s $dest && $FORCE -eq 0 ]]; then
@@ -128,7 +130,17 @@ fetch() {
   downloaded=$((downloaded + 1))
 }
 
-echo "Downloading fonts into $SCRIPT_DIR"
+echo "Downloading fonts into $FONTS_DIR"
+
+mkdir -p "$BRAVURA_DIR" "$COURIER_DIR" "$LORA_DIR" "$NOTO_DIR" "$PLAINSOUND_DIR"
+
+# Bravura and BravuraText, the SMuFL fonts (Steinberg, OFL-1.1)
+fetch \
+  "https://raw.githubusercontent.com/steinbergmedia/bravura/master/redist/otf/Bravura.otf" \
+  "$BRAVURA_DIR/Bravura.otf"
+fetch \
+  "https://raw.githubusercontent.com/steinbergmedia/bravura/master/redist/otf/BravuraText.otf" \
+  "$BRAVURA_DIR/BravuraText.otf"
 
 # Courier Prime (Google Fonts)
 for style in Regular Bold Italic BoldItalic; do
@@ -168,9 +180,9 @@ if (( ! DRY_RUN )) && command -v fc-scan >/dev/null 2>&1; then
   echo "Verifying with fc-scan..."
   while IFS= read -r -d '' font; do
     if ! fc-scan --format '%{family}\n' "$font" >/dev/null 2>&1; then
-      echo "install_fonts.sh: fc-scan could not read ${font#"$SCRIPT_DIR"/}" >&2
+      echo "install_fonts.sh: fc-scan could not read ${font#"$FONTS_DIR"/}" >&2
     fi
-  done < <(find "$SCRIPT_DIR" -type f \
+  done < <(find "$FONTS_DIR" -type f \
              \( -name '*.ttf' -o -name '*.otf' -o -name '*.ttc' \) -print0)
 fi
 

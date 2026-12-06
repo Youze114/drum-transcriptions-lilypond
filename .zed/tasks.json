@@ -6,6 +6,9 @@
     "cwd": "$ZED_WORKTREE_ROOT",
     "save": "all",
     "reveal": "no_focus",
+    "env": {
+      "FONTCONFIG_FILE": "$ZED_WORKTREE_ROOT/assets/fontconfig/fonts.conf"
+    },
     // "hide": "on_success"
   },
   {
