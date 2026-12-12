@@ -111,6 +111,7 @@ stopRall = #(define-music-function () () #{ \stopTextSpan #})
     \override RehearsalMark.font-size = #-2
     rehearsalMarkFormatter = #format-mark-box-letters
     \override MetronomeMark.font-size = #-1
+    \override MetronomeMark.font-series = #'bold
     \override InstrumentName.font-size = #-2
     \override SectionLabel.font-size = #-2
     \override TextScript.font-size = #-2
