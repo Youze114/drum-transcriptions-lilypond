@@ -44,6 +44,59 @@ rall = #(define-music-function () ()
 stopAccel = #(define-music-function () () #{ \stopTextSpan #})
 stopRall = #(define-music-function () () #{ \stopTextSpan #})
 
+% Slash notation for improvised passages. Written pitches are ignored: notes
+% are printed as slashes on the middle line, while rests stay rests.
+%   cr4\freeSlash bd4 bd bd |          % stemless, free fill or solo
+%   bd8\rhythmicSlash bd bd bd |       % stems and beams, rhythm fixed
+%   bd4 bd\stopSlash r8. sn16 4 |
+#(define slash-drum-style-table
+   (alist->hash-table
+    (map (lambda (entry)
+           (list (car entry) 'slash #f 0))
+         my-drum-style-table)))
+
+freeSlash = #(define-music-function () ()
+  #{
+    \set drumStyleTable = #slash-drum-style-table
+    \override Stem.stencil = ##f
+    \override Beam.stencil = ##f
+  #})
+
+rhythmicSlash = #(define-music-function () ()
+  #{
+    \set drumStyleTable = #slash-drum-style-table
+    \revert Stem.stencil
+    \revert Beam.stencil
+  #})
+
+stopSlash = #(define-music-function () ()
+  #{
+    \unset drumStyleTable
+    \revert Stem.stencil
+    \revert Beam.stencil
+  #})
+
+% Dashed "Fill" / "Solo" brackets over improvised passages, as in Weinberg's
+% Guidelines for Drumset Notation. The right end turns down like an ottava
+% bracket. Like \accel, attach the start to a note and stop it after the
+% passage:
+%   \freeSlash bd4\fill bd4 bd bd \stopFill |
+%   \rhythmicSlash bd8\solo bd bd bd bd bd bd bd \stopSolo |
+fill = #(define-music-function () ()
+  #{ \tweak TextSpanner.bound-details.left.text
+       \markup "Fill "
+     \tweak TextSpanner.bound-details.right.text
+       \markup { \draw-line #'(0 . -0.8) }
+     \startTextSpan #})
+solo = #(define-music-function () ()
+  #{ \tweak TextSpanner.bound-details.left.text
+       \markup "Solo "
+     \tweak TextSpanner.bound-details.right.text
+       \markup { \draw-line #'(0 . -0.8) }
+     \startTextSpan #})
+stopFill = #(define-music-function () () #{ \stopTextSpan #})
+stopSolo = #(define-music-function () () #{ \stopTextSpan #})
+
 \paper {
   min-systems-per-page = #1
   max-systems-per-page = #8
