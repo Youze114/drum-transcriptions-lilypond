@@ -161,15 +161,12 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
   }
   \context {
     \Score
-    \override RehearsalMark.font-size = #-2
+    \override RehearsalMark.font-size = #-1
     rehearsalMarkFormatter = #format-mark-box-letters
-    \override MetronomeMark.font-size = #-1
     \override MetronomeMark.font-series = #'bold
-    \override InstrumentName.font-size = #-2
-    \override SectionLabel.font-size = #-2
-    \override TextScript.font-size = #-2
-    \override TextSpanner.dash-fraction = #0.5
-    \override TextSpanner.dash-period = #1.5
+    \override InstrumentName.font-size = #-1
+    \override SectionLabel.font-size = #-1
+    \override TextScript.font-size = #-1
     \override BarNumber.font-shape = #'italic
     \override BarNumber.font-series = #'light
     \override Stem.length-fraction = #(magstep 0.5)
