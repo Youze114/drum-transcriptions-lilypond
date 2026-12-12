@@ -29,6 +29,21 @@ voiceTwoBase = \voiceTwo
 voiceOne = { \voiceOneBase \slurDown }
 voiceTwo = { \voiceTwoBase \slurUp }
 
+% Dashed tempo-change spanners. Attach the start to a note, then stop it
+% where the new tempo is reached:
+%   c4\accel d e f \stopAccel
+%   c4\rit d e f \stopRit
+% Tweak only the text, so TextSpanner's default spacing and any score-wide
+% bound-details overrides are preserved.
+accel = #(define-music-function () ()
+  #{ \tweak TextSpanner.bound-details.left.text
+       \markup "accel." \startTextSpan #})
+rit = #(define-music-function () ()
+  #{ \tweak TextSpanner.bound-details.left.text
+       \markup "rit." \startTextSpan #})
+stopAccel = #(define-music-function () () #{ \stopTextSpan #})
+stopRit = #(define-music-function () () #{ \stopTextSpan #})
+
 \paper {
   min-systems-per-page = #1
   max-systems-per-page = #8
