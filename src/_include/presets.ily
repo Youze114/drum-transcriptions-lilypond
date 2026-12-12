@@ -121,6 +121,7 @@ stopRall = #(define-music-function () () #{ \stopTextSpan #})
     \override BarNumber.font-series = #'light
     \override Stem.length-fraction = #(magstep 1.2)
     % \override Beam.beam-thickness = #0.5
+    \override Beam.damping = #2
     \override BarLine.hair-thickness = #1.1
     \override Stem.thickness = #1.1
     \numericTimeSignature
