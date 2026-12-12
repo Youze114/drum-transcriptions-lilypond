@@ -14,3 +14,7 @@ build/
 *.otf
 *.ttc
 *.part
+
+# Unna is vendored because Fontsquirrel blocks scripted downloads.
+!assets/fonts/unna/Unna-*.otf
+!assets/fonts/unna/OFL.txt

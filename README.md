@@ -37,8 +37,11 @@ To compile the scores, you need:
   - Noto Sans CJK SC
   - Noto Serif CJK SC
   - League Spartan
-  - Crimson Pro
+  - Unna
   - Courier Prime
+
+Unna is vendored in `assets/fonts/unna/` with the Light, Regular, Medium, and
+Bold weights plus italics; `scripts/install_fonts.sh` fetches the other fonts.
 
 Install LilyPond on Linux (example for Arch Linux):
 ```bash
