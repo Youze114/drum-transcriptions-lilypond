@@ -32,17 +32,17 @@ voiceTwo = { \voiceTwoBase \slurUp }
 % Dashed tempo-change spanners. Attach the start to a note, then stop it
 % where the new tempo is reached:
 %   c4\accel d e f \stopAccel
-%   c4\rit d e f \stopRit
+%   c4\rall d e f \stopRall
 % Tweak only the text, so TextSpanner's default spacing and any score-wide
 % bound-details overrides are preserved.
 accel = #(define-music-function () ()
   #{ \tweak TextSpanner.bound-details.left.text
        \markup "accel." \startTextSpan #})
-rit = #(define-music-function () ()
+rall = #(define-music-function () ()
   #{ \tweak TextSpanner.bound-details.left.text
-       \markup "rit." \startTextSpan #})
+       \markup "rall." \startTextSpan #})
 stopAccel = #(define-music-function () () #{ \stopTextSpan #})
-stopRit = #(define-music-function () () #{ \stopTextSpan #})
+stopRall = #(define-music-function () () #{ \stopTextSpan #})
 
 \paper {
   min-systems-per-page = #1
