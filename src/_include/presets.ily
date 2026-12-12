@@ -116,6 +116,7 @@ stopRall = #(define-music-function () () #{ \stopTextSpan #})
     \override SectionLabel.font-size = #-2
     \override TextScript.font-size = #-2
     \override TextSpanner.dash-fraction = #0.5
+    \override TextSpanner.dash-period = #1.5
     \override BarNumber.font-shape = #'italic
     \override BarNumber.font-series = #'light
     \override Stem.length-fraction = #(magstep 1.2)
