@@ -12,7 +12,7 @@
 #   ├── noto_cjk/
 #   └── unna/
 #
-# Bravura (the SMuFL reference font) is included; Sebastian and Finale
+# Bravura (the SMuFL reference font) is included; Sebastiano and Finale
 # Maestro are not handled here, see README.md for the esmufl/LilyPond setup.
 #
 # Usage:

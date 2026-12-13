@@ -37,7 +37,9 @@ the same directory structure under `build/`.
 - **GNU Make**
 - **Esmuflily** (`esmufl.ily` and the `ekmd*.scm` files in LilyPond's search
   path). It is not vendored in this repository.
-- **fonts** used by the preset (see below)
+- **Sebastiano** music font. It is not bundled with LilyPond; install it into
+  LilyPond's `fonts/otf/` directory (see below).
+- **text fonts** used by the preset (see below)
 - `bash` and either `curl` or `wget` for `scripts/install_fonts.sh`
 - `unzip`, `bsdtar`, or `python3` for extracting the Unna archive
 
@@ -61,13 +63,30 @@ Install Esmuflily following its official manual so that `esmufl.ily` and the
 `/usr/share/lilypond/2.26.0/ly/`. If LilyPond reports that `esmufl.ily` cannot
 be found, this step is missing.
 
+### Sebastiano
+
+The preset uses the
+[Sebastiano](https://github.com/OpenLilyPondFonts/sebastiano) music font, which
+is **not** shipped with LilyPond. Download or clone that repository and copy
+its `otf/*.otf` files into LilyPond's music-font directory, for example
+`/usr/share/lilypond/2.26.0/fonts/otf/`:
+
+```bash
+git clone https://github.com/OpenLilyPondFonts/sebastiano
+sudo cp sebastiano/otf/*.otf /usr/share/lilypond/2.26.0/fonts/otf/
+```
+
+Adjust the version in the destination path to match your LilyPond installation.
+If `fonts.music = "sebastiano"` cannot be resolved, LilyPond falls back to its
+default music font and the noteheads will look different.
+
 ## Fonts
 
 The preset uses these font families:
 
 | Role | Font | Source |
 | --- | --- | --- |
-| Music notation | Sebastiano | built into LilyPond |
+| Music notation | Sebastiano | [OpenLilyPondFonts/sebastiano](https://github.com/OpenLilyPondFonts/sebastiano), install manually |
 | EKM/SMuFL glyphs | Bravura, BravuraText | `install_fonts.sh` |
 | Serif text | Unna (Light, Regular, Medium, Bold + italics) | vendored in `assets/fonts/unna/` |
 | Sans text | League Spartan | `install_fonts.sh` |
@@ -75,10 +94,11 @@ The preset uses these font families:
 | CJK serif | Noto Serif CJK SC | `install_fonts.sh` |
 | Monospace | Courier Prime | `install_fonts.sh` |
 
-`presets.ily` selects Sebastiano for notes and uses Bravura through Esmuflily
-for the EKM glyphs in the drum legend. Unna is vendored because Fontsquirrel
-blocks scripted downloads. The other fonts are downloaded into `assets/fonts/`;
-those binaries are ignored by git, so only the vendored Unna files are tracked.
+`presets.ily` selects Sebastiano for notes, so install it as described above;
+LilyPond does not ship it. Bravura is used through Esmuflily for the EKM glyphs
+in the drum legend. Unna is vendored because Fontsquirrel blocks scripted
+downloads. The other fonts are downloaded into `assets/fonts/`; those binaries
+are ignored by git, so only the vendored Unna files are tracked.
 
 ```bash
 ./scripts/install_fonts.sh
@@ -251,6 +271,8 @@ If `drumStyle` is not set, `presets.ily` falls back to `"mike_portnoy"`.
 
 - **`esmufl.ily` not found** — install Esmuflily into LilyPond's `ly` search
   path; see above.
+- **Notes use the wrong music font** — Sebastiano is not bundled with LilyPond.
+  Copy its `otf/*.otf` files into `fonts/otf/` as described above.
 - **Missing glyphs or wrong text font** — run `./scripts/install_fonts.sh` and
   verify that `FONTCONFIG_FILE` points at `assets/fontconfig/fonts.conf`.
   `fc-match Unna` should report the vendored font.
