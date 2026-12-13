@@ -1,5 +1,8 @@
 \version "2.26.0"
 
+% Shared presets for every score: music font, page layout, Staff/Score
+% defaults, and the notation helpers defined below.
+%
 % The score must set drumStyle before including this file, e.g.
 %   #(define drumStyle "mike_portnoy")
 % Fall back to the default style so this file can also be parsed on its own.
@@ -54,6 +57,19 @@ stopRall = #(define-music-function () () #{ \stopTextSpan #})
     (map (lambda (entry)
            (list (car entry) 'slash #f 0))
          my-drum-style-table)))
+
+% Measure counter for free passages. Delimit the passage manually with
+% \startMeasureCount / \stopMeasureCount; the DrumStaff below already
+% contains the Measure_counter_engraver. The engraver counts from the first
+% bar of the passage and stores the local number in left-number-text; only
+% the 4th, 8th, 12th, ... bar is printed, in serif and parentheses, e.g.
+% (4), (8), (12). All other bars return empty-markup and show nothing.
+#(define (measure-counter-every-fourth grob)
+   (let* ((left (ly:grob-property grob 'left-number-text))
+          (count (and (string? left) (string->number left))))
+     (if (and count (= 0 (modulo count 4)))
+         (make-simple-markup (string-append "(" (number->string count) ")"))
+         empty-markup)))
 
 freeSlash = #(define-music-function () ()
   #{
@@ -156,6 +172,12 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
 \layout {
   \context {
     \DrumStaff
+    \consists Measure_counter_engraver
+    \override MeasureCounter.text = #measure-counter-every-fourth
+    \override MeasureCounter.font-encoding = #'latin1
+    \override MeasureCounter.font-family = #'serif
+    \override MeasureCounter.font-series = #'light
+    \override MeasureCounter.font-shape = #'italic
     \override StaffSymbol.ledger-line-thickness = #'(1.0 . 0)
     drumStyleTable = #(alist->hash-table my-drum-style-table)
   }
@@ -167,6 +189,14 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
     \override InstrumentName.font-size = #-1
     \override SectionLabel.font-size = #-1
     \override TextScript.font-size = #-1
+    % Dashed lines for text spanners (accel/rall, Fill/Solo) and dynamic
+    % text spanners: period 1.0 staff spaces, half of each period inked.
+    \override TextSpanner.dash-period = #1.0
+    \override TextSpanner.dash-fraction = #0.5
+    \override DynamicTextSpanner.dash-period = #1.0
+    \override DynamicTextSpanner.dash-fraction = #0.5
+    % Bold tuplet numbers.
+    \override TupletNumber.font-series = #'bold
     \override BarNumber.font-shape = #'italic
     \override BarNumber.font-series = #'light
     \override Stem.length-fraction = #(magstep 0.5)

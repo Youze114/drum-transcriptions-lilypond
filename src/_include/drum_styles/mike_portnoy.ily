@@ -1,10 +1,21 @@
 \version "2.26.0"
 
+% Portnoy-style drum mapping: notehead/position table, written-pitch aliases,
+% and the legend used by \drumLegend.
+%
+% Pitch aliases are grouped by instrument family. The final letter runs from
+% high to low: tt = rack toms (a-d), ft = floor toms (a-b), oc = octobans
+% (a-d), sp = splashes (a-c), bc = bell chimes (a-c), st = stacks (a-c).
+% Other aliases: sn/snb = main/side snare, ss = side stick, rs = rim shot,
+% bd/bdl = right/left bass drum.
+
+% EKM glyphs used in the legend for cymbal bell, edge, bow, and rim click.
 edge = \markup { \ekm-char ##xE729 }
 bell = \markup { \ekm-char ##xE72A }
 bow = \markup { \ekm-char ##xE7FE }
 rimClick = \markup { \ekm-char ##xE801 }
 
+% Written drum name -> (notehead style, articulation, staff position).
 #(define my-drum-style-table
   '(
     (bassDrumRight        default  #f -3)
@@ -16,17 +27,11 @@ rimClick = \markup { \ekm-char ##xE801 }
     (snareRimShot         triangle         #f 1)
 
     (highTom              default  #f 4)
-    (highTomRimClick      neomensural    #f 4)
     (highMidTom           default  #f 3)
-    (highMidTomRimClick   neomensural    #f 3)
     (lowMidTom            default  #f 2)
-    (lowMidTomRimClick    neomensural    #f 2)
     (lowTom               default  #f 0)
-    (lowTomRimClick       neomensural    #f 0)
     (highFloorTom         default  #f -1)
-    (highFloorTomRimClick neomensural    #f -1)
     (lowFloorTom          default  #f -2)
-    (lowFloorTomRimClick  neomensural    #f -2)
 
     (highOctoban          default    #f 8)
     (highMidOctoban       default    #f 7)
@@ -61,33 +66,28 @@ rimClick = \markup { \ekm-char ##xE801 }
   )
 )
 
+% Short written-pitch aliases -> drum names in the table above.
 #(define my-drum-pitch-names
   '(
     (bd . bassDrumRight)
     (bdl . bassDrumLeft)
 
     (sn . snareDrumMain)
-    (sns . snareDrumSide)
+    (snb . snareDrumSide)
     (ss . snareSideStick)
     (rs . snareRimShot)
 
-    (th . highTom)
-    (thc . highTomRimClick)
-    (tmh . highMidTom)
-    (tmhc . highMidTomRimClick)
-    (tml . lowMidTom)
-    (tmlc . lowMidTomRimClick)
-    (tl . lowTom)
-    (tlc . lowTomRimClick)
-    (fth . highFloorTom)
-    (fthc . highFloorTomRimClick)
-    (ftl . lowFloorTom)
-    (ftlc . lowFloorTomRimClick)
+    (tta . highTom)
+    (ttb . highMidTom)
+    (ttc . lowMidTom)
+    (ttd . lowTom)
+    (fta . highFloorTom)
+    (ftb . lowFloorTom)
 
-    (oh . highOctoban)
-    (omh . highMidOctoban)
-    (oml . lowMidOctoban)
-    (ol . lowOctoban)
+    (oca . highOctoban)
+    (ocb . highMidOctoban)
+    (occ . lowMidOctoban)
+    (ocd . lowOctoban)
 
     (hh . hihatNormal)
     (hhc . hihatClose)
@@ -100,20 +100,18 @@ rimClick = \markup { \ekm-char ##xE801 }
     (rb . rideBell)
 
     (cr . crashCymbal)
-    (sph . highSplashCymbal)
-    (spm . midSplashCymbal)
-    (spl . lowSplashCymbal)
-    (sp . lowSplashCymbal)
+    (spa . highSplashCymbal)
+    (spb . midSplashCymbal)
+    (spc . lowSplashCymbal)
     (ch . chinaCymbal)
 
-    (bch . highBellChime)
-    (bcm . midBellChime)
-    (bcl . lowBellChime)
-    (bc . midBellChime)
+    (bca . highBellChime)
+    (bcb . midBellChime)
+    (bcc . lowBellChime)
 
-    (sth . highStax)
-    (stm . midStax)
-    (stl . lowStax)
+    (sta . highStax)
+    (stb . midStax)
+    (stc . lowStax)
 
     (cb . cowbell)
    )
@@ -121,6 +119,8 @@ rimClick = \markup { \ekm-char ##xE801 }
 
 #(set! drumPitchNames my-drum-pitch-names)
 
+% One row of the legend. \break keeps the pedal and splash hi-hat on the
+% second line of the printed legend.
 drumLegendMusic = \drummode {
   \omit Staff.TimeSignature
   \time 4/4
@@ -128,23 +128,22 @@ drumLegendMusic = \drummode {
   bdl^"BD(L)"
 
   sn^"SD"
-  sns^"SD2"
+  snb^"SD2"
   ss^"Side Stick"
   rs^"Rim Shot"
 
-  <th tmh tml tl>^"TT"
-  <fth ftl>^"FT"
+  <tta ttb ttc ttd>^"TT"
+  <fta ftb>^"FT"
 
-  <oh omh oml ol>^"Octobans"
+  <oca ocb occ ocd>^"Octobans"
 
   hh^"HH"
   hhc^"Close"
   hho^"Open"
   hhho^"Half Open"
+  \break
   hhp^"Pedal"
   hhs^"Splash"
-
-  \break
 
   rd^"Ride"
   rb^"Ride Bell"
@@ -152,11 +151,11 @@ drumLegendMusic = \drummode {
   cr^"Crash"
   ch^"China"
 
-  <sph spm spl>^"Splashes"
+  <spa spb spc>^"Splashes"
 
-  <bch bcm bcl>^"Bell Chimes"
+  <bca bcb bcc>^"Bell Chimes"
 
-  <sth stm stl>^"Stacks"
+  <sta stb stc>^"Stacks"
 
   cb^"Cowbell"
 
@@ -168,11 +167,12 @@ drumLegendMusic = \drummode {
       }
   }
   cr-+^"Choke"
-  tml^\markup {
+  ttd^\markup {
       \ekm-char ##xE801 "Rim Click"
   }
 }
 
+% Standalone legend, placed with \drumLegend in a score.
 drumLegend = \new DrumStaff \with {
   \remove "Bar_engraver"
   \magnifyStaff #3/4
