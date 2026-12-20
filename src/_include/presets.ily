@@ -21,9 +21,31 @@ ekmFont = "Bravura"
   (interpret-markup layout props
     #{ \markup \override #'((box-padding . 1.0) (thickness . 2.0)) \box { #text } #}))
 
+% Section labels are boxed with \mybox automatically. Use
+% \boxedSectionLabel for a label alone, or \section with a label to emit
+% the built-in section division and its boxed label together:
+%   \section "Chorus"
+%   \boxedSectionLabel "Chorus"
+% \sectionBreak keeps the plain section division available without a label.
+sectionBreak = \section
+
+boxedSectionLabel = #(define-music-function (title) (markup?)
+   (_i "Mark the beginning of a named passage with boxed @var{title}.")
+   #{ \sectionLabel \markup \mybox { #title } #})
+
+section = #(define-music-function (title) (markup?)
+   (_i "Add a section division and mark its beginning with boxed @var{title}.")
+   #{ \sectionBreak \boxedSectionLabel #title #})
 
 gr = #acciaccatura
 pr = #parenthesize
+
+% Buzz roll (closed roll): put Bravura's buzz-roll stem symbol on the notes.
+% Use \buzz sn4 for one note, or \buzz { sn4 sn4 } for a group. For the
+% conventional three-slash roll, use LilyPond's tremolo syntax, e.g. sn4:32.
+buzz = #(define-music-function (music) (ly:music?)
+   (_i "Mark @var{music} with the buzz-roll stem symbol.")
+   #{ \ekmStem "buzzroll" $music #})
 
 % In polyphonic passages, point slurs away from the other voice: voice one's
 % slurs hang below its notes, voice two's arch above them. Revert the Voice
@@ -103,6 +125,24 @@ stopRall = #(define-music-function () () #{ \stopTextSpan #})
          (make-simple-markup (string-append "(" (number->string count) ")"))
          empty-markup)))
 
+% Percent-repeat counters use the same serif italic style and parentheses as
+% MeasureCounter. Single-bar repeats print every 4th repeat count, and two-bar
+% repeats print every 2nd repeat count.
+#(define (repeat-counter-at-multiple interval grob)
+   (let* ((text (ly:grob-property grob 'text))
+          (count (and (string? text) (string->number text))))
+     (if (and count (= 0 (modulo count interval)))
+         (grob-interpret-markup
+          grob
+          (make-simple-markup (string-append "(" (number->string count) ")")))
+         empty-stencil)))
+
+#(define (percent-counter-every-fourth grob)
+   (repeat-counter-at-multiple 4 grob))
+
+#(define (double-percent-counter-every-second grob)
+   (repeat-counter-at-multiple 2 grob))
+
 freeSlash = #(define-music-function () ()
   #{
     \set Staff.drumStyleTable = #slash-drum-style-table
@@ -175,16 +215,16 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
     \column {
       % Title
       \fill-line {
-        \abs-fontsize #14 \override #'(font-series . semibold) \sans \fromproperty #'header:title
+        \abs-fontsize #20 \override #'(font-series . semibold) \sans \fromproperty #'header:title
       }
       % Subtitle
       \fill-line {
-        \abs-fontsize #10 \override #'(font-series . normal) \fromproperty #'header:subtitle
+        \abs-fontsize #13 \override #'(font-series . normal) \fromproperty #'header:subtitle
       }
       % Composer
       \fill-line {
         \null
-        \abs-fontsize #9 \italic \fromproperty #'header:composer
+        \abs-fontsize #10 \italic \fromproperty #'header:composer
       }
     }
   }
@@ -218,6 +258,19 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
   \context {
     \DrumStaff
     \consists Measure_counter_engraver
+    countPercentRepeats = ##t
+    \override PercentRepeatCounter.direction = #DOWN
+    \override PercentRepeatCounter.stencil = #percent-counter-every-fourth
+    \override PercentRepeatCounter.font-encoding = #'latin1
+    \override PercentRepeatCounter.font-family = #'serif
+    \override PercentRepeatCounter.font-series = #'light
+    \override PercentRepeatCounter.font-shape = #'italic
+    \override DoublePercentRepeatCounter.direction = #DOWN
+    \override DoublePercentRepeatCounter.stencil = #double-percent-counter-every-second
+    \override DoublePercentRepeatCounter.font-encoding = #'latin1
+    \override DoublePercentRepeatCounter.font-family = #'serif
+    \override DoublePercentRepeatCounter.font-series = #'light
+    \override DoublePercentRepeatCounter.font-shape = #'italic
     \override MeasureCounter.direction = #DOWN
     \override MeasureCounter.text = #measure-counter-every-fourth
     \override MeasureCounter.font-encoding = #'latin1
@@ -238,13 +291,20 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
     \override MetronomeMark.font-series = #'bold
     \override InstrumentName.font-size = #-1
     \override SectionLabel.font-size = #-1
+    \override TextMark.font-shape = #'italic
+    \override TextMark.font-series = #'light
+    \override TextMark.font-size = #-2
     \override TextScript.font-size = #-1
     % Dashed lines for text spanners (accel/rall, Fill/Solo) and dynamic
     % text spanners: period 1.0 staff spaces, half of each period inked.
     \override TextSpanner.dash-period = #1.0
     \override TextSpanner.dash-fraction = #0.5
+    \override TextSpanner.font-series = #'light
+    \override TextSpanner.font-size = #-2
     \override DynamicTextSpanner.dash-period = #1.0
     \override DynamicTextSpanner.dash-fraction = #0.5
+    \override DynamicTextSpanner.font-series = #'light
+    \override DynamicTextSpanner.font-size = #-2
     % Bold tuplet numbers; match the tuplet bracket thickness to the ledger
     % lines (1.0 × staff line thickness, set via ledger-line-thickness below).
     \override TupletNumber.font-series = #'bold

@@ -4,14 +4,14 @@
 \include "presets.ily"
 
 \header {
-    title = "Powerslave"
-    subtitle = "Powerslave"
-    composer = "Iron Maiden"
-    copyright = \markup \center-column {
-      "© 1984 Iron Maiden (Holdings) Ltd. All Rights Reserved."
-      "Published by Zomba Music Publishers Ltd."
-      \italic "This is an unofficial, non-commercial transcription for study purposes."
-    }
+  title = "Powerslave"
+  subtitle = "Powerslave"
+  composer = "Iron Maiden"
+  copyright = \markup \center-column {
+    "© 1984 Iron Maiden (Holdings) Ltd. All Rights Reserved."
+    "Published by Zomba Music Publishers Ltd."
+    \italic "This is an unofficial, non-commercial transcription for study purposes."
+  }
 }
 
 up = \drummode {
@@ -21,10 +21,8 @@ up = \drummode {
   % m1
   th16 th:32 th th tmh tmh tml tml
   tml tml:32 tml tml tl tl fth fth |
-  \section
-
   %% Intro
-  \sectionLabel \markup \mybox { "Intro" }
+  \section "Intro"
   % m2
   ch8 hh <hh sn> hho hh hh <hh sn> hh |
   % m3
@@ -33,10 +31,8 @@ up = \drummode {
   hh hh <hh sn> hho hh hh <hh sn> hh |
   % m5
   hho hho <cr sn> <cr sn> hho hho <cr sn> <cr sn> |
-  \section
-
   %% Verse
-  \sectionLabel \markup \mybox { "Verse" }
+  \section "Verse"
   % m6
   cr hh <hh sn> hho hh hh <hh sn> hh |
   % m7
@@ -69,10 +65,8 @@ up = \drummode {
   hh hh <hh sn> hho hh hh <hh sn> hh |
   % m21
   hho \*2 sn16:32 sn sn-> sn-> tmh \*4 tml16 \*2 tl16 \*2 fth16 |
-  \section
-
   %% Pre-Chorus
-  \sectionLabel \markup \mybox { "Pre-Chorus" }
+  \section "Pre-Chorus"
   % m22
   ch4 <rd sn> rd <cr sn> |
   % m23
@@ -89,10 +83,8 @@ up = \drummode {
   cr4 <rd sn> rd <cr sn> |
   % m29
   cr8 th16 16 r tmh tmh \pr sn sn tmh tml tml tl tl fth fth |
-  \section
-
   %% Chorus
-  \sectionLabel \markup \mybox { "Chorus" }
+  \section "Chorus"
   % m30
   cr8 rd <rd sn> rd rd8 8 <rd sn> rd |
   % m31
@@ -125,10 +117,8 @@ up = \drummode {
   cr rd <rd sn> rd rd8 8 <rd sn> rd |
   % m45
   rd8 sn16 16 sn16 16 16 tmh tml tml tml8 <sn fth>8 fth16 fth |
-  \section
-
   %% Interlude
-  \sectionLabel \markup \mybox { "Interlude" }
+  \section "Interlude"
   % m46
   ch8 hh <hh sn> hh hh hh <hh sn>16 hho8. |
   % m47
@@ -137,10 +127,8 @@ up = \drummode {
   hh hh <hh sn> hho hh hh <hh sn> hh |
   % m49
   hho sn16:32 sn:32 sn \*3 tmh \*4 tml fth4 |
-  \section
-
   %% Verse
-  \sectionLabel \markup \mybox { "Verse" }
+  \section "Verse"
   % m50
   ch8 hh <hh sn> hho hh hh <hh sn> hh |
   % m51
@@ -173,10 +161,8 @@ up = \drummode {
   hh hh <hh sn> hho hh hh sn16 hho8. |
   % m65
   hho8 hho <hho sn> \*2 sn16 sn tmh \*2 tml tl8 fth |
-  \section
-
   %% Pre-Chorus
-  \sectionLabel \markup \mybox { "Pre-Chorus" }
+  \section "Pre-Chorus"
   % m66
   cr4 <cr sn> rd <cr sn> |
   % m67
@@ -193,10 +179,8 @@ up = \drummode {
   rd8 8 <rd sn>8 rd8 8 8 <ch sn>4 |
   % m73
   rd8 sn r16 sn8. tmh16 8. \gr sn8 sn4 |
-  \section
-
   %% Chorus
-  \sectionLabel \markup \mybox { "Chorus" }
+  \section "Chorus"
   % m74
   cr8 rd <rd sn> rd rd rd <rd sn> rd |
   % m75
@@ -229,10 +213,8 @@ up = \drummode {
   cr8 rd <rd sn> rd rd rd <rd sn> rd |
   % m89
   rb sn r16 sn sn8 tml16 16 tl16 16 fth16 16 ftl 16 16 |
-  \section
-
   %% Guitar Solo 1
-  \sectionLabel \markup \mybox { "Guitar Solo 1" }
+  \section "Guitar Solo 1"
   % m90
   <ch bd>4 hh4 4 4 |
   % m91
@@ -301,11 +283,9 @@ up = \drummode {
   <ch sn>8 <sn fth>8\< 8 8 8 8 8 8 |
   % m123
   8\accel 8 8 8 4 \gr sn8 4\!\stopAccel |
-  \section
-
   %% Guitar Solo 2
   \tempo 4=170
-  \sectionLabel \markup \mybox { "Guitar Solo 2" }
+  \section "Guitar Solo 2"
   % m124
   cr8 hho <hho sn>hho8 8 8 <hho sn> hho |
   % m125
@@ -328,10 +308,8 @@ up = \drummode {
   <cr sn>4 r8 8 r4 4 |
   % m139
   hho8 8 <hho sn>8. \pr sn16:32 8 tmh sn4 |
-  \section
-
   %% Bridge
-  \sectionLabel \markup \mybox { "Bridge" }
+  \section "Bridge"
   % m140
   cr8 rd <rd sn>rd8 8 8 <rd sn> rd |
   % m141
@@ -354,10 +332,8 @@ up = \drummode {
   <cr sn>4 r4 4 r8 8 |
   % m155
   r8 <sn fth>8 4 8 8 4 |
-  \section
-
   %% Guitar Solo 3
-  \sectionLabel \markup \mybox { "Guitar Solo 3" }
+  \section "Guitar Solo 3"
   % m156
   cr8 hh <hh sn> hh8 8 8 <hh sn> hh |
   % m157
@@ -388,10 +364,8 @@ up = \drummode {
   hh8 8 <hh sn> hh8 8 8 <hho sn>4 |
   % m170
   <cr sn>4 r4 4 cr8 8 |
-  \section
-
   %% Bridge
-  \sectionLabel \markup \mybox { "Bridge" }
+  \section "Bridge"
   % m171
   r8 tmh16 16 16 8. th8 16 16 r tmh16 16 16 |
   % m172
@@ -408,10 +382,8 @@ up = \drummode {
   r8 th8 16 8. tmh8 8 \*4 tmh16 |
   % m178
   \*4 tmh16 \*4 tml16 \*4 tl16 fth4 |
-  \section
-
   %% Interlude
-  \sectionLabel \markup \mybox { "Interlude" }
+  \section "Interlude"
   % m179
   cr8 hh <hh sn> hho hh8 8 <hh sn> hh |
   % m180
@@ -420,10 +392,8 @@ up = \drummode {
   hh8 8 <hh sn> hho hh8 8 <hh sn> hh |
   % m182
   \*2 { hho8 8 <cr sn>8 8 } |
-  \section
-
   %% Verse
-  \sectionLabel \markup \mybox { "Verse" }
+  \section "Verse"
   % m183
   cr8 hh <hh sn> hho hh8 8 <hh sn> hh |
   % m184
@@ -456,10 +426,8 @@ up = \drummode {
   hh8 8 <hh sn> hho hh8 8 <hho sn> hho |
   % m198
   hho8 16 \pr sn:32 \*3 sn16 tmh tml16 16 fth16 16 <sn fth>8 fth16 16 |
-  \section
-
   %% Pre-Chorus
-  \sectionLabel \markup \mybox "Pre-Chorus"
+  \section "Pre-Chorus"
   % m199
   ch4 <rd sn> rd <cr sn> |
   % m200
@@ -476,10 +444,8 @@ up = \drummode {
   cr4 <rd sn> rd <cr sn> |
   % m206
   cr8 \gr th8 8 r16 tmh16 16 sn16 16 tmh tml16 16 fth16 16 ftl8 |
-  \section
-
   %% Chorus
-  \sectionLabel \markup \mybox { "Chorus" }
+  \section "Chorus"
   % m207
   cr8 rd <rd sn> rd8 8 8 <rd sn> rd |
   % m208
@@ -510,10 +476,8 @@ up = \drummode {
   \*2 { cr rd <rd sn> rd16 16 } |
   % m221
   cr8 rd <rd sn> rd8 8 sn8 16 8. |
-  \section
-
   %% Outro
-  \sectionLabel \markup \mybox { "Outro" }
+  \section "Outro"
   % m222
   \*2 { cr8 rd <rd sn> rd } |
   % m223

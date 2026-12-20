@@ -116,7 +116,7 @@ drumLegendMusic = \drummode {
 drumLegend = \score {
   \new DrumStaff \with {
     drumStyleTable = #(alist->hash-table my-drum-style-table)
-    instrumentName = "Drum Legend"
+    instrumentName = "Drum Legend "
     \remove "Bar_engraver"
     \override TextScript.font-size = #-3
     \magnifyStaff #3/4

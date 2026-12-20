@@ -216,14 +216,16 @@ section labels and notation helpers.
 
 ### Section labels
 
-Sections are marked with LilyPond's built-in `\section` and `\sectionLabel`
-commands. Wrap the text in `\mybox` for the boxed style used in the
-transcriptions:
+`presets.ily` wraps section labels in `\mybox` automatically. Its `\section`
+command emits LilyPond's section division and a boxed label in one step:
 
 ```lilypond
-\section
-\sectionLabel \markup \mybox { "Chorus" }
+\section "Chorus"
 ```
+
+Use `\boxedSectionLabel "Chorus"` for a boxed label without a section
+division, and `\sectionBreak` for the original unlabelled section division.
+LilyPond's built-in `\sectionLabel` remains available for unboxed labels.
 
 ### Notation helpers
 
@@ -244,10 +246,21 @@ transcriptions:
   staff is configured to print only 4, 8, 12, … in serif with parentheses,
   centered below the measure/staff, so long improvised passages are easier to
   count. Trigger it manually around the passage you want to count.
+- Percent-repeat counters are placed below the staff and use the same serif
+  italic style and parentheses as `\startMeasureCount`: single-bar repeats
+  print `(4)`, `(8)`, … (every fourth repeat count) and two-bar repeats print
+  `(2)`, `(4)`, … (every second repeat count).
 - `\fill` / `\solo` / `\stopFill` / `\stopSolo` — dashed Fill/Solo brackets with
   a downward hook at the end
-- `\mybox { ... }` — boxed section label (use it as `\markup \mybox { ... }`)
+- `\section "..."` — section division plus a `\mybox`-framed label;
+  `\boxedSectionLabel "..."` adds only the boxed label, and `\sectionBreak`
+  keeps the plain section division available
+- `\mybox { ... }` — boxed-label markup helper (use it as
+  `\markup \mybox { ... }`)
 - `\gr` — acciaccatura; `\pr` — parenthesized note
+- `\buzz { ... }` — buzz-roll (closed-roll) stem symbol from Bravura; for
+  LilyPond's conventional three-slash roll notation use tremolo, e.g.
+  `sn4:32` or `sn8:32~ 8:32`
 - `\voiceOne` / `\voiceTwo` — voice settings with slur directions adjusted for
   the two-voice drum staff
 
