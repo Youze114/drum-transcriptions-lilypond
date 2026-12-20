@@ -528,11 +528,11 @@ up = \drummode {
   % m227-m229: free fill. \startMeasureCount counts this passage locally;
   % only every fourth bar would be printed, so this short fill shows no number.
   % m227
-  cr4 \freeSlash \startMeasureCount sn4\fill 4 4 |
+  cr4 \freeSlash \startMeasureCount rhythm4\fill 4 4 |
   % m228
-  sn4 4 4 4 |
+  rhythm4 4 4 4 |
   % m229
-  sn4 4\stopFill \stopSlash r8. sn16 4 \stopMeasureCount |
+  rhythm4 4\stopFill \stopSlash r8. sn16 4 \stopMeasureCount |
   % m230
   <cr bd>4 4 4 4 |
   % m231
@@ -544,16 +544,18 @@ up = \drummode {
   \tempo 4=115
   <cr bd>4:32~ cr4:32~ 4:32~ 4:32 |
   % m233-m235: short fill; the count only reaches 2.
-  \freeSlash \startMeasureCount sn4\fill 4 4 4 4 4 4 4 |
+  \freeSlash \startMeasureCount rhythm4\fill 4 4 4 4 4 4 4 |
   % m235
-  sn4 4\stopFill \stopSlash sn16 8. r4 \stopMeasureCount |
+  rhythm4 4\stopFill \stopSlash sn16 8. r4 \stopMeasureCount |
   % m236
   <cr bd>4:32~ cr4:32~ 4:32~ 4:32 |
-  % m237-m240: free solo; the local count prints (4) over m240.
+  % m237
   \freeSlash \startMeasureCount
-  \*12 sn4 |
+  rhythm4\fill 4 4 4 |
+  % m238-m240: free solo; the local count prints (4) over m240.
+  \*8 rhythm4 |
   % m240
-  sn4\rall 4 4 4\stopRall \stopSlash \stopMeasureCount |
+  rhythm4 4 4 4\stopFill \stopSlash \stopMeasureCount |
   % m241
   bd8 8 \gr sn8 16 bd8. r4 <cr cr bd> |
   \fine
@@ -925,8 +927,12 @@ down = \drummode {
   s1 s1 s1 |
   % m231
   s2 |
-  % m232-m241
-  \*10 s1 |
+  % m232-m239
+  \*8 s1 |
+  % m240
+  s4\rall s4 s4 s4\stopRall |
+  % m241
+  s1 |
 }
 
 \drumLegend

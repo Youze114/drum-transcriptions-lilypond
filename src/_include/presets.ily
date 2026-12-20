@@ -26,11 +26,14 @@ gr = #acciaccatura
 pr = #parenthesize
 
 % In polyphonic passages, point slurs away from the other voice: voice one's
-% slurs hang below its notes, voice two's arch above them.
+% slurs hang below its notes, voice two's arch above them. Revert the Voice
+% level rest and stem directions set by \voiceTwo so the Staff-level overrides
+% in \freeSlash / \rhythmicSlash can lift them. The DrumStaff layout below
+% keeps a DOWN baseline for ordinary passages.
 voiceOneBase = \voiceOne
 voiceTwoBase = \voiceTwo
 voiceOne = { \voiceOneBase \slurDown }
-voiceTwo = { \voiceTwoBase \slurUp }
+voiceTwo = { \voiceTwoBase \slurUp \revert Rest.direction \revert Stem.direction }
 
 % Dashed tempo-change spanners. Attach the start to a note, then stop it
 % where the new tempo is reached:
@@ -47,20 +50,49 @@ rall = #(define-music-function () ()
 stopAccel = #(define-music-function () () #{ \stopTextSpan #})
 stopRall = #(define-music-function () () #{ \stopTextSpan #})
 
-% Slash notation for improvised passages. Written pitches are ignored: notes
-% are printed as slashes on the middle line, while rests stay rests.
-%   cr4\freeSlash bd4 bd bd |          % stemless, free fill or solo
-%   bd8\rhythmicSlash bd bd bd |       % stems and beams, rhythm fixed
-%   bd4 bd\stopSlash r8. sn16 4 |
+% Slash notation for improvised passages has its own drum names, independent
+% of the names in drum_styles/. Only two instruments are used: a rhythm
+% placeholder printed as a slash on the middle line, and a bass drum kept as a
+% normal notehead on the first space above the staff (position 5) at cue size.
+% Their written names are added to drumPitchNames without replacing the
+% active drum style's aliases.
+#(define slash-drum-pitch-names
+   '((rhythm . slashRhythm)
+     (kick   . slashBassDrum)))
+
+#(set! drumPitchNames
+   (append drumPitchNames slash-drum-pitch-names))
+
 #(define slash-drum-style-table
    (alist->hash-table
-    (map (lambda (entry)
-           (list (car entry) 'slash #f 0))
-         my-drum-style-table)))
+    '((slashRhythm  slash   #f 0)
+      (slashBassDrum default #f 5))))
+
+%   cr4\freeSlash rhythm4 kick4 rhythm kick |       % stemless, free fill or solo
+%   rhythm8\rhythmicSlash kick rhythm kick rhythm | % stems and beams, rhythm fixed
+%   rhythm4 kick\stopSlash r8. sn16 4 |
+%
+% Rest and stem directions: the DrumStaff default for both is DOWN, so ordinary
+% two-voice passages look unchanged even though \voiceTwo reverts its own
+% Rest.direction and Stem.direction. \freeSlash and \rhythmicSlash override both
+% Staff directions to UP, so second-voice rests appear above the staff and
+% stems point upward while slashing; \stopSlash reverts the overrides back to
+% the DOWN defaults. \voiceOne still forces its own rests and stems UP at the
+% Voice level.
+
+% Slash noteheads print at normal size; the preserved bass drum notehead is
+% cue-sized (font-size -3, like \cueDuring notes).
+#(define (slash-note-head::print grob)
+   (if (eq? (ly:grob-property grob 'style) 'default)
+       (begin
+         (ly:grob-set-property! grob 'font-size -3)
+         (ly:note-head::print grob))
+       (ly:note-head::print grob)))
 
 % Measure counter for free passages. Delimit the passage manually with
 % \startMeasureCount / \stopMeasureCount; the DrumStaff below already
-% contains the Measure_counter_engraver. The engraver counts from the first
+% contains the Measure_counter_engraver. The counter is placed below the
+% staff, centered under the measure. The engraver counts from the first
 % bar of the passage and stores the local number in left-number-text; only
 % the 4th, 8th, 12th, ... bar is printed, in serif and parentheses, e.g.
 % (4), (8), (12). All other bars return empty-markup and show nothing.
@@ -73,21 +105,34 @@ stopRall = #(define-music-function () () #{ \stopTextSpan #})
 
 freeSlash = #(define-music-function () ()
   #{
-    \set drumStyleTable = #slash-drum-style-table
+    \set Staff.drumStyleTable = #slash-drum-style-table
+    \override Staff.NoteHead.stencil = #slash-note-head::print
+    \revert Staff.Rest.direction
+    \override Staff.Rest.direction = #UP
+    \revert Staff.Stem.direction
+    \override Staff.Stem.direction = #UP
     \override Stem.stencil = ##f
     \override Beam.stencil = ##f
   #})
 
 rhythmicSlash = #(define-music-function () ()
   #{
-    \set drumStyleTable = #slash-drum-style-table
+    \set Staff.drumStyleTable = #slash-drum-style-table
+    \override Staff.NoteHead.stencil = #slash-note-head::print
+    \revert Staff.Rest.direction
+    \override Staff.Rest.direction = #UP
+    \revert Staff.Stem.direction
+    \override Staff.Stem.direction = #UP
     \revert Stem.stencil
     \revert Beam.stencil
   #})
 
 stopSlash = #(define-music-function () ()
   #{
-    \unset drumStyleTable
+    \set Staff.drumStyleTable = #(alist->hash-table my-drum-style-table)
+    \revert Staff.NoteHead.stencil
+    \revert Staff.Rest.direction
+    \revert Staff.Stem.direction
     \revert Stem.stencil
     \revert Beam.stencil
   #})
@@ -96,8 +141,8 @@ stopSlash = #(define-music-function () ()
 % Guidelines for Drumset Notation. The right end turns down like an ottava
 % bracket. Like \accel, attach the start to a note and stop it after the
 % passage:
-%   \freeSlash bd4\fill bd4 bd bd \stopFill |
-%   \rhythmicSlash bd8\solo bd bd bd bd bd bd bd \stopSolo |
+%   \freeSlash rhythm4\fill kick4 rhythm kick \stopFill |
+%   \rhythmicSlash rhythm8\solo kick rhythm kick rhythm kick rhythm kick \stopSolo |
 fill = #(define-music-function () ()
   #{ \tweak TextSpanner.bound-details.left.text
        \markup "Fill "
@@ -118,9 +163,9 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
   max-systems-per-page = #8
 
   property-defaults.fonts.music = "sebastiano"
-  property-defaults.fonts.serif = "ly serif"
-  property-defaults.fonts.sans = "ly sans serif"
-  property-defaults.fonts.typewriter = "ly monospace"
+  property-defaults.fonts.serif = "ly text"
+  property-defaults.fonts.sans = "ly display"
+  property-defaults.fonts.typewriter = "ly code"
 
   print-page-number = ##t
   print-first-page-number = ##t
@@ -173,12 +218,17 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
   \context {
     \DrumStaff
     \consists Measure_counter_engraver
+    \override MeasureCounter.direction = #DOWN
     \override MeasureCounter.text = #measure-counter-every-fourth
     \override MeasureCounter.font-encoding = #'latin1
     \override MeasureCounter.font-family = #'serif
     \override MeasureCounter.font-series = #'light
     \override MeasureCounter.font-shape = #'italic
     \override StaffSymbol.ledger-line-thickness = #'(1.0 . 0)
+    % Baseline rest and stem directions after \voiceTwo reverts their
+    % Voice-level directions; \freeSlash / \rhythmicSlash override both to UP.
+    \override Rest.direction = #DOWN
+    \override Stem.direction = #DOWN
     drumStyleTable = #(alist->hash-table my-drum-style-table)
   }
   \context {
@@ -195,8 +245,10 @@ stopSolo = #(define-music-function () () #{ \stopTextSpan #})
     \override TextSpanner.dash-fraction = #0.5
     \override DynamicTextSpanner.dash-period = #1.0
     \override DynamicTextSpanner.dash-fraction = #0.5
-    % Bold tuplet numbers.
+    % Bold tuplet numbers; match the tuplet bracket thickness to the ledger
+    % lines (1.0 × staff line thickness, set via ledger-line-thickness below).
     \override TupletNumber.font-series = #'bold
+    \override TupletBracket.thickness = #1.0
     \override BarNumber.font-shape = #'italic
     \override BarNumber.font-series = #'light
     \override Stem.length-fraction = #(magstep 0.5)

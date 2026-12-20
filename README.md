@@ -120,9 +120,15 @@ copy.
 `assets/fontconfig/fonts.conf` adds `assets/fonts` to fontconfig and maps the
 LilyPond families:
 
-- `ly serif` → Unna, with Noto Serif CJK SC as fallback
-- `ly sans serif` → League Spartan, with Noto Sans CJK SC as fallback
-- `ly monospace` → Courier Prime
+- `ly text` → Unna, with Noto Serif CJK SC as fallback
+- `ly display` → League Spartan, with Noto Sans CJK SC as fallback
+- `ly code` → Courier Prime
+
+The custom family names deliberately avoid the words `serif`, `sans`, and
+`mono`. Fontconfig's `48-guessfamily` appends a generic family to names
+containing those words, after which a user-level alias such as generic
+`serif` → Unna Light can override weight matching and make bold text resolve to
+a Light face. Neutral names keep `font-series = #'bold` working as expected.
 
 The makefile exports `FONTCONFIG_FILE` automatically, so `make` uses the
 repository fonts without any extra setup. When invoking LilyPond directly, set
@@ -225,11 +231,19 @@ transcriptions:
 
 - `\accel` / `\stopAccel`, `\rall` / `\stopRall` — dashed tempo-change spanners
 - `\freeSlash` / `\rhythmicSlash` / `\stopSlash` — stemless or rhythmic slash
-  notation for improvised passages
+  notation for improvised passages. Write `rhythm` as the placeholder (printed
+  as a slash on the middle line) and `kick` for bass drums (kept as cue-size
+  normal noteheads on the first space above the staff, position 5). These
+  names are independent of the selected drum style and do not replace its
+  `drumPitchNames` aliases. Stem and beam hiding applies only to the voice that
+  calls `\freeSlash`; the slash style and cue-size bass drum apply staff-wide.
+  During `\freeSlash` and `\rhythmicSlash`, staff-level rest- and stem-direction
+  overrides put second-voice rests above the staff and point stems upward;
+  `\stopSlash` removes them and returns to the normal downward defaults.
 - `\startMeasureCount` / `\stopMeasureCount` — LilyPond's measure counter. The
   staff is configured to print only 4, 8, 12, … in serif with parentheses,
-  centered over the measure, so long improvised passages are easier to count.
-  Trigger it manually around the passage you want to count.
+  centered below the measure/staff, so long improvised passages are easier to
+  count. Trigger it manually around the passage you want to count.
 - `\fill` / `\solo` / `\stopFill` / `\stopSolo` — dashed Fill/Solo brackets with
   a downward hook at the end
 - `\mybox { ... }` — boxed section label (use it as `\markup \mybox { ... }`)
@@ -243,14 +257,13 @@ The fill/solo and tempo spanners attach the start to the note they follow:
 cr4\accel 4 4 4 \stopAccel |
 cr4\rall 4 4 r4\stopRall |
 
-\freeSlash sn4\fill 4 4 4 |
-sn4 4 4 4\stopFill \stopSlash |
+\freeSlash rhythm4 kick4\fill rhythm kick \stopFill \stopSlash |
 
 \freeSlash \startMeasureCount
-\repeat unfold 12 { sn4 sn sn sn | }
+\repeat unfold 12 { rhythm4 rhythm rhythm rhythm | }
 \stopMeasureCount \stopSlash |
 
-\rhythmicSlash bd8\solo bd bd bd bd bd bd bd \stopSolo \stopSlash |
+\rhythmicSlash rhythm8 kick\solo rhythm kick rhythm kick rhythm kick \stopSolo \stopSlash |
 ```
 
 ### Adding a drum style
