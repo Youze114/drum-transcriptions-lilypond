@@ -15,7 +15,8 @@ artifacts are ignored.
 │   └── install_fonts.sh        # downloads the non-vendored fonts
 ├── src/
 │   ├── _include/
-│   │   ├── presets.ily         # page layout, fonts, global overrides, helpers
+│   │   ├── presets.ily         # entry point: includes all modules in bits/
+│   │   ├── bits/               # setup, helpers, counters, paper, layout
 │   │   └── drum_styles/
 │   │       ├── mike_portnoy.ily   # Portnoy-style mapping and legend
 │   │       └── nicko_mcbrain.ily  # McBrain-style mapping and legend
