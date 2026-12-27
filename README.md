@@ -217,16 +217,17 @@ section labels and notation helpers.
 
 ### Section labels
 
-`presets.ily` wraps section labels in `\mybox` automatically. Its `\section`
+`presets.ily` wraps section labels in `\mybox` automatically. Its `\sec`
 command emits LilyPond's section division and a boxed label in one step:
 
 ```lilypond
-\section "Chorus"
+\sec "Chorus"
 ```
 
 Use `\boxedSectionLabel "Chorus"` for a boxed label without a section
-division, and `\sectionBreak` for the original unlabelled section division.
-LilyPond's built-in `\sectionLabel` remains available for unboxed labels.
+division. LilyPond's built-in `\sectionLabel` remains available for unboxed
+labels, and `\section` keeps the plain section division available without a
+label.
 
 ### Notation helpers
 
@@ -234,8 +235,8 @@ LilyPond's built-in `\sectionLabel` remains available for unboxed labels.
 
 - `\accel` / `\stopAccel`, `\rall` / `\stopRall` — dashed tempo-change spanners
 - `\freeSlash` / `\rhythmicSlash` / `\stopSlash` — stemless or rhythmic slash
-  notation for improvised passages. Write `rhythm` as the placeholder (printed
-  as a slash on the middle line) and `kick` for bass drums (kept as cue-size
+  notation for improvised passages. Write `rh` as the placeholder (printed
+  as a slash on the middle line) and `k` for bass drums (kept as cue-size
   normal noteheads on the first space above the staff, position 5). These
   names are independent of the selected drum style and do not replace its
   `drumPitchNames` aliases. Stem and beam hiding applies only to the voice that
@@ -253,9 +254,8 @@ LilyPond's built-in `\sectionLabel` remains available for unboxed labels.
   `(2)`, `(4)`, … (every second repeat count).
 - `\fill` / `\solo` / `\stopFill` / `\stopSolo` — dashed Fill/Solo brackets with
   a downward hook at the end
-- `\section "..."` — section division plus a `\mybox`-framed label;
-  `\boxedSectionLabel "..."` adds only the boxed label, and `\sectionBreak`
-  keeps the plain section division available
+- `\sec "..."` — section division plus a `\mybox`-framed label;
+  `\boxedSectionLabel "..."` adds only the boxed label
 - `\mybox { ... }` — boxed-label markup helper (use it as
   `\markup \mybox { ... }`)
 - `\gr` — acciaccatura; `\pr` — parenthesized note
@@ -271,13 +271,13 @@ The fill/solo and tempo spanners attach the start to the note they follow:
 cr4\accel 4 4 4 \stopAccel |
 cr4\rall 4 4 r4\stopRall |
 
-\freeSlash rhythm4 kick4\fill rhythm kick \stopFill \stopSlash |
+\freeSlash rh4 k4\fill rh k \stopFill \stopSlash |
 
 \freeSlash \startMeasureCount
-\repeat unfold 12 { rhythm4 rhythm rhythm rhythm | }
+\repeat unfold 12 { rh4 rh rh rh | }
 \stopMeasureCount \stopSlash |
 
-\rhythmicSlash rhythm8 kick\solo rhythm kick rhythm kick rhythm kick \stopSolo \stopSlash |
+\rhythmicSlash rh8 k\solo rh k rh k rh k \stopSolo \stopSlash |
 ```
 
 ### Adding a drum style

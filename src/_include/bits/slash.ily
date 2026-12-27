@@ -1,13 +1,13 @@
 % Slash notation for improvised passages.
 % Slash notation for improvised passages has its own drum names, independent
 % of the names in drum_styles/. Only two instruments are used: a rhythm
-% placeholder printed as a slash on the middle line, and a bass drum kept as a
-% normal notehead on the first space above the staff (position 5) at cue size.
-% Their written names are added to drumPitchNames without replacing the
-% active drum style's aliases.
+% placeholder (`rh`) printed as a slash on the middle line, and a bass drum
+% (`k`) kept as a normal notehead on the first space above the staff (position
+% 5) at cue size. Their written names are added to drumPitchNames without
+% replacing the active drum style's aliases.
 #(define slash-drum-pitch-names
-   '((rhythm . slashRhythm)
-     (kick   . slashBassDrum)))
+   '((rh . slashRhythm)
+     (k  . slashBassDrum)))
 
 #(set! drumPitchNames
    (append drumPitchNames slash-drum-pitch-names))
@@ -17,9 +17,9 @@
     '((slashRhythm  slash   #f 0)
       (slashBassDrum default #f 5))))
 
-%   cr4\freeSlash rhythm4 kick4 rhythm kick |       % stemless, free fill or solo
-%   rhythm8\rhythmicSlash kick rhythm kick rhythm | % stems and beams, rhythm fixed
-%   rhythm4 kick\stopSlash r8. sn16 4 |
+%   cr4\freeSlash rh4 k4 rh k |       % stemless, free fill or solo
+%   rh8\rhythmicSlash k rh k rh |     % stems and beams, rhythm fixed
+%   rh4 k\stopSlash r8. sn16 4 |
 %
 % Rest and stem directions: the DrumStaff default for both is DOWN, so ordinary
 % two-voice passages look unchanged even though \voiceTwo reverts its own

@@ -21,7 +21,7 @@ up = \drummode {
   \partial 2.
   r4 bd8 \gr{sn8} sn4. |
   %% Intro
-  \section "Intro"
+  \sec "Intro"
   % m1-m14
   \textMark "Ad Lib."
   \repeat percent 7 {

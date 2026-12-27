@@ -18,8 +18,8 @@ stopRall = #(define-music-function () () #{ \stopTextSpan #})
 % Guidelines for Drumset Notation. The right end turns down like an ottava
 % bracket. Like \accel, attach the start to a note and stop it after the
 % passage:
-%   \freeSlash rhythm4\fill kick4 rhythm kick \stopFill |
-%   \rhythmicSlash rhythm8\solo kick rhythm kick rhythm kick rhythm kick \stopSolo |
+%   \freeSlash rh4\fill k4 rh k \stopFill |
+%   \rhythmicSlash rh8\solo k rh k rh k rh k \stopSolo |
 fill = #(define-music-function () ()
   #{ \tweak TextSpanner.bound-details.left.text
        \markup "Fill "
