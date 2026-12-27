@@ -23,8 +23,8 @@
     \override MeasureCounter.font-series = #'light
     \override MeasureCounter.font-shape = #'italic
     \override StaffSymbol.ledger-line-thickness = #'(1.0 . 0)
-    % Baseline rest and stem directions after \voiceTwo reverts their
-    % Voice-level directions; \freeSlash / \rhythmicSlash override both to UP.
+    % Baseline rest and stem directions after \vTwo reverts their
+    % Voice-level directions; \fsl / \rsl override both to UP.
     \override Rest.direction = #DOWN
     \override Stem.direction = #DOWN
     drumStyleTable = #(alist->hash-table my-drum-style-table)

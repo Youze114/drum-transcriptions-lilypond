@@ -31,7 +31,7 @@ up = \drummode {
   % m15
   rd4. <rd sn> rd <rd sn>8[ r8 \buzz \pr sn] |
   % m16
-  sn8\fill 8 8 th8 8 8 ftl fth ftl fth ftl8 8\stopFill |
+  sn8\fill 8 8 th8 8 8 ftl fth ftl fth ftl8 8\sfill |
 }
 down = \drummode {
   % m0
@@ -54,8 +54,8 @@ down = \drummode {
   }
   \drummode {
     <<
-      { \new DrumVoice { \voiceOne \up } }
-      { \new DrumVoice { \voiceTwo \down } }
+      { \new DrumVoice { \vOne \up } }
+      { \new DrumVoice { \vTwo \down } }
     >>
   }
 }

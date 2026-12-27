@@ -17,16 +17,16 @@
     '((slashRhythm  slash   #f 0)
       (slashBassDrum default #f 5))))
 
-%   cr4\freeSlash rh4 k4 rh k |       % stemless, free fill or solo
-%   rh8\rhythmicSlash k rh k rh |     % stems and beams, rhythm fixed
-%   rh4 k\stopSlash r8. sn16 4 |
+%   cr4\fsl rh4 k4 rh k |       % stemless, free fill or solo
+%   rh8\rsl k rh k rh |     % stems and beams, rhythm fixed
+%   rh4 k\ssl r8. sn16 4 |
 %
 % Rest and stem directions: the DrumStaff default for both is DOWN, so ordinary
-% two-voice passages look unchanged even though \voiceTwo reverts its own
-% Rest.direction and Stem.direction. \freeSlash and \rhythmicSlash override both
+% two-voice passages look unchanged even though \vTwo reverts its own
+% Rest.direction and Stem.direction. \fsl and \rsl override both
 % Staff directions to UP, so second-voice rests appear above the staff and
-% stems point upward while slashing; \stopSlash reverts the overrides back to
-% the DOWN defaults. \voiceOne still forces its own rests and stems UP at the
+% stems point upward while slashing; \ssl reverts the overrides back to
+% the DOWN defaults. \vOne still forces its own rests and stems UP at the
 % Voice level.
 
 % Slash noteheads print at normal size; the preserved bass drum notehead is
@@ -38,7 +38,7 @@
          (ly:note-head::print grob))
        (ly:note-head::print grob)))
 
-freeSlash = #(define-music-function () ()
+fsl = #(define-music-function () ()
   #{
     \set Staff.drumStyleTable = #slash-drum-style-table
     \override Staff.NoteHead.stencil = #slash-note-head::print
@@ -50,7 +50,7 @@ freeSlash = #(define-music-function () ()
     \override Beam.stencil = ##f
   #})
 
-rhythmicSlash = #(define-music-function () ()
+rsl = #(define-music-function () ()
   #{
     \set Staff.drumStyleTable = #slash-drum-style-table
     \override Staff.NoteHead.stencil = #slash-note-head::print
@@ -62,7 +62,7 @@ rhythmicSlash = #(define-music-function () ()
     \revert Beam.stencil
   #})
 
-stopSlash = #(define-music-function () ()
+ssl = #(define-music-function () ()
   #{
     \set Staff.drumStyleTable = #(alist->hash-table my-drum-style-table)
     \revert Staff.NoteHead.stencil

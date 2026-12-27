@@ -282,7 +282,7 @@ up = \drummode {
   % m122
   <ch sn>8 <sn fth>8\< 8 8 8 8 8 8 |
   % m123
-  8\accel 8 8 8 4 \gr sn8 4\!\stopAccel |
+  8\accel 8 8 8 4 \gr sn8 4\!\saccel |
   %% Guitar Solo 2
   \tempo 4=170
   \sec "Guitar Solo 2"
@@ -485,41 +485,41 @@ up = \drummode {
   % m224
   ch4 r4 r2 |
   % m225
-  cr4\rall 4 4 r4\stopRall |
+  cr4\rall 4 4 r4\srall |
   % m226
   \tempo 4=117
   cr4:32~ 4:32~ 4:32~ 4:32 |
   % m227-m229: free fill. \startMeasureCount counts this passage locally;
   % only every fourth bar would be printed, so this short fill shows no number.
   % m227
-  cr4 \freeSlash \startMeasureCount rhythm4\fill 4 4 |
+  cr4 \fsl \startMeasureCount rh4\fill 4 4 |
   % m228
-  rhythm4 4 4 4 |
+  rh4 4 4 4 |
   % m229
-  rhythm4 4\stopFill \stopSlash r8. sn16 4 \stopMeasureCount |
+  rh4 4\sfill \ssl r8. sn16 4 \stopMeasureCount |
   % m230
   <cr bd>4 4 4 4 |
   % m231
   \time 2/4
   \gr sn8\rall \tuplet 3/2 { 8 bd8 8 }
-  \gr sn8 \tuplet 3/2 { 8 bd4 } \stopRall |
+  \gr sn8 \tuplet 3/2 { 8 bd4 } \srall |
   % m232
   \time 4/4
   \tempo 4=115
   <cr bd>4:32~ cr4:32~ 4:32~ 4:32 |
   % m233-m235: short fill; the count only reaches 2.
-  \freeSlash \startMeasureCount rhythm4\fill 4 4 4 4 4 4 4 |
+  \fsl \startMeasureCount rh4\fill 4 4 4 4 4 4 4 |
   % m235
-  rhythm4 4\stopFill \stopSlash sn16 8. r4 \stopMeasureCount |
+  rh4 4\sfill \ssl sn16 8. r4 \stopMeasureCount |
   % m236
   <cr bd>4:32~ cr4:32~ 4:32~ 4:32 |
   % m237
-  \freeSlash \startMeasureCount
-  rhythm4\fill 4 4 4 |
+  \fsl \startMeasureCount
+  rh4\fill 4 4 4 |
   % m238-m240: free solo; the local count prints (4) over m240.
-  \*8 rhythm4 |
+  \*8 rh4 |
   % m240
-  rhythm4 4 4 4\stopFill \stopSlash \stopMeasureCount |
+  rh4 4 4 4\sfill \ssl \stopMeasureCount |
   % m241
   bd8 8 \gr sn8 16 bd8. r4 <cr cr bd> |
   \fine
@@ -894,7 +894,7 @@ down = \drummode {
   % m232-m239
   \*8 s1 |
   % m240
-  s4\rall s4 s4 s4\stopRall |
+  s4\rall s4 s4 s4\srall |
   % m241
   s1 |
 }
@@ -902,12 +902,12 @@ down = \drummode {
 \drumLegend
 
 \score {
-    \new DrumStaff \with {
-        instrumentName = "Drums"
-    } \drummode {
-        <<
-            { \new DrumVoice { \voiceOne \up } }
-            { \new DrumVoice { \voiceTwo \down } }
-        >>
-    }
+  \new DrumStaff \with {
+    instrumentName = "Drums"
+  } \drummode {
+    <<
+      { \new DrumVoice { \vOne \up } }
+      { \new DrumVoice { \vTwo \down } }
+    >>
+  }
 }

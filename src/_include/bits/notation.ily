@@ -11,10 +11,10 @@ buzz = #(define-music-function (music) (ly:music?)
 
 % In polyphonic passages, point slurs away from the other voice: voice one's
 % slurs hang below its notes, voice two's arch above them. Revert the Voice
-% level rest and stem directions set by \voiceTwo so the Staff-level overrides
-% in \freeSlash / \rhythmicSlash can lift them. layout.ily keeps a DOWN
+% level rest and stem directions set by \vTwo so the Staff-level overrides
+% in \fsl / \rsl can lift them. layout.ily keeps a DOWN
 % baseline for ordinary passages.
 voiceOneBase = \voiceOne
 voiceTwoBase = \voiceTwo
-voiceOne = { \voiceOneBase \slurDown }
-voiceTwo = { \voiceTwoBase \slurUp \revert Rest.direction \revert Stem.direction }
+vOne = { \voiceOneBase \slurDown }
+vTwo = { \voiceTwoBase \slurUp \revert Rest.direction \revert Stem.direction }

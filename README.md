@@ -191,8 +191,8 @@ target path; `build/iron_maiden/powerslave.pdf` is not a target.
        instrumentName = "Drums"
      } \drummode {
        <<
-         { \new DrumVoice { \voiceOne \up } }
-         { \new DrumVoice { \voiceTwo \down } }
+         { \new DrumVoice { \vOne \up } }
+         { \new DrumVoice { \vTwo \down } }
        >>
      }
    }
@@ -233,17 +233,17 @@ label.
 
 `presets.ily` provides several shorthand commands:
 
-- `\accel` / `\stopAccel`, `\rall` / `\stopRall` — dashed tempo-change spanners
-- `\freeSlash` / `\rhythmicSlash` / `\stopSlash` — stemless or rhythmic slash
+- `\accel` / `\saccel`, `\rall` / `\srall` — dashed tempo-change spanners
+- `\fsl` / `\rsl` / `\ssl` — stemless or rhythmic slash
   notation for improvised passages. Write `rh` as the placeholder (printed
   as a slash on the middle line) and `k` for bass drums (kept as cue-size
   normal noteheads on the first space above the staff, position 5). These
   names are independent of the selected drum style and do not replace its
   `drumPitchNames` aliases. Stem and beam hiding applies only to the voice that
-  calls `\freeSlash`; the slash style and cue-size bass drum apply staff-wide.
-  During `\freeSlash` and `\rhythmicSlash`, staff-level rest- and stem-direction
+  calls `\fsl`; the slash style and cue-size bass drum apply staff-wide.
+  During `\fsl` and `\rsl`, staff-level rest- and stem-direction
   overrides put second-voice rests above the staff and point stems upward;
-  `\stopSlash` removes them and returns to the normal downward defaults.
+  `\ssl` removes them and returns to the normal downward defaults.
 - `\startMeasureCount` / `\stopMeasureCount` — LilyPond's measure counter. The
   staff is configured to print only 4, 8, 12, … in serif with parentheses,
   centered below the measure/staff, so long improvised passages are easier to
@@ -252,7 +252,7 @@ label.
   italic style and parentheses as `\startMeasureCount`: single-bar repeats
   print `(4)`, `(8)`, … (every fourth repeat count) and two-bar repeats print
   `(2)`, `(4)`, … (every second repeat count).
-- `\fill` / `\solo` / `\stopFill` / `\stopSolo` — dashed Fill/Solo brackets with
+- `\fill` / `\solo` / `\sfill` / `\ssolo` — dashed Fill/Solo brackets with
   a downward hook at the end
 - `\sec "..."` — section division plus a `\mybox`-framed label;
   `\boxedSectionLabel "..."` adds only the boxed label
@@ -262,22 +262,22 @@ label.
 - `\buzz { ... }` — buzz-roll (closed-roll) stem symbol from Bravura; for
   LilyPond's conventional three-slash roll notation use tremolo, e.g.
   `sn4:32` or `sn8:32~ 8:32`
-- `\voiceOne` / `\voiceTwo` — voice settings with slur directions adjusted for
+- `\vOne` / `\vTwo` — voice settings with slur directions adjusted for
   the two-voice drum staff
 
 The fill/solo and tempo spanners attach the start to the note they follow:
 
 ```lilypond
-cr4\accel 4 4 4 \stopAccel |
-cr4\rall 4 4 r4\stopRall |
+cr4\accel 4 4 4 \saccel |
+cr4\rall 4 4 r4\srall |
 
-\freeSlash rh4 k4\fill rh k \stopFill \stopSlash |
+\fsl rh4 k4\fill rh k \sfill \ssl |
 
-\freeSlash \startMeasureCount
+\fsl \startMeasureCount
 \repeat unfold 12 { rh4 rh rh rh | }
-\stopMeasureCount \stopSlash |
+\stopMeasureCount \ssl |
 
-\rhythmicSlash rh8 k\solo rh k rh k rh k \stopSolo \stopSlash |
+\rsl rh8 k\solo rh k rh k rh k \ssolo \ssl |
 ```
 
 ### Adding a drum style
